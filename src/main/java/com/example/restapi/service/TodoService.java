@@ -9,4 +9,6 @@ import java.util.List;
 public interface TodoService {
     TodoResponse create(TodoCreateRequest request);
     List<TodoResponse> findAll();
+    TodoResponse findById(Long id);
+    void delete(Long id);
 }
