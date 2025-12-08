@@ -4,7 +4,9 @@ import com.example.restapi.dto.request.TodoCreateRequest;
 import com.example.restapi.dto.response.TodoResponse;
 import com.example.restapi.entity.Todo;
 
+import java.util.List;
+
 public interface TodoService {
     TodoResponse create(TodoCreateRequest request);
-
+    List<TodoResponse> findAll();
 }

@@ -2,15 +2,15 @@ package com.example.restapi.controller;
 
 import com.example.restapi.dto.request.TodoCreateRequest;
 import com.example.restapi.dto.response.TodoResponse;
+import com.example.restapi.entity.Todo;
 import com.example.restapi.service.TodoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/todos")
@@ -25,5 +25,11 @@ public class TodoController {
     ){
         TodoResponse response = todoService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TodoResponse>> findAll(){
+        List<TodoResponse> responses = todoService.findAll();
+        return ResponseEntity.ok(responses);
     }
 }
