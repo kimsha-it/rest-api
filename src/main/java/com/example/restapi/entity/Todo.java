@@ -1,5 +1,6 @@
 package com.example.restapi.entity;
 
+
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
@@ -30,6 +31,6 @@ public class Todo {
         this.title = title;
         this.content = content;
         this.completed = false;
-        this.createdAt = createdAt;
+        this.createdAt = LocalDateTime.now();
     }
 }

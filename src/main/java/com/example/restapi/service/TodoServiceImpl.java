@@ -1,5 +1,6 @@
 package com.example.restapi.service;
 
+
 import com.example.restapi.dto.request.TodoCreateRequest;
 import com.example.restapi.dto.response.TodoResponse;
 import com.example.restapi.entity.Todo;
@@ -17,7 +18,7 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     @Transactional
-    public TodoResponse create(TodoCreateRequest request){
+    public TodoResponse create(TodoCreateRequest request) {
         Todo todo = Todo.builder()
                 .title(request.getTitle())
                 .content(request.getContent())
