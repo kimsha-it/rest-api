@@ -1,6 +1,7 @@
 package com.example.restapi.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -11,7 +12,6 @@ import java.time.LocalDateTime;
 @Getter
 @NoArgsConstructor
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -30,6 +30,7 @@ public class User {
 
     private LocalDateTime createdAt;
 
+    @Builder
     public User(String username, String password, String email, String name) {
         this.username = username;
         this.password = password;
@@ -37,5 +38,4 @@ public class User {
         this.name = name;
         this.createdAt = LocalDateTime.now();
     }
-
 }

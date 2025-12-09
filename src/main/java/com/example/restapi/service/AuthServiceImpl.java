@@ -1,5 +1,6 @@
 package com.example.restapi.service;
 
+
 import com.example.restapi.dto.request.LoginRequest;
 import com.example.restapi.dto.request.SignupRequest;
 import com.example.restapi.dto.response.TokenResponse;
@@ -25,7 +26,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional
-    public UserResponse signUp(SignupRequest request){
+    public UserResponse signUp(SignupRequest request) {
         // 중복 검사
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new CustomException(ErrorCode.DUPLICATE_USERNAME);
@@ -41,12 +42,12 @@ public class AuthServiceImpl implements AuthService {
                 .email(request.getEmail())
                 .build();
 
-        User saved = UserRepository.save(user);
+        User saved =  userRepository.save(user);
         return UserResponse.from(saved);
     }
 
     @Override
-    public TokenResponse login(LoginRequest request){
+    public TokenResponse login(LoginRequest request) {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
 
@@ -57,5 +58,7 @@ public class AuthServiceImpl implements AuthService {
         String accessToken = jwtProvider.createToken(user.getUsername());
 
         return TokenResponse.of(accessToken);
+
     }
+
 }
